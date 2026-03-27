@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+package processor;
+
+service Processor {
+    // Fitur Counter [cite: 8]
+    rpc UpdateCounter (CounterRequest) returns (CounterResponse);
+    
+    // Fitur File Transfer [cite: 11]
+    rpc UploadMedia (MediaRequest) returns (MetadataResponse);
+}
+
+message CounterRequest {
+    int32 value = 1;
+}
+
+message CounterResponse {
+    int32 current_count = 1;
+}
+
+message MediaRequest {
+    string file_name = 1;
+    bytes content = 2;
+}
+
+message MetadataResponse {
+    string name = 1;
+    int64 size_bytes = 2;
+    string file_type = 3;
+}
